@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 import torch
 
+import laboratory
 from dataset import parse_label, prepare, split_people
 from metrics import best_threshold, metrics
 from model import WEIGHTS, EyeCNN
@@ -14,6 +15,12 @@ from predict import EyePredictor
 
 
 class MLTests(unittest.TestCase):
+    def test_laboratory_validation_input(self):
+        eye = laboratory.resize_eye(np.zeros((128, 128), dtype=np.uint8))
+        batch = torch.from_numpy(eye).unsqueeze(0)
+        logits = laboratory.score(laboratory.EyeCNN(), batch, 512, "cpu")
+        self.assertEqual(logits.shape, (1,))
+
     def test_labels(self):
         self.assertEqual(parse_label("s0001_00123_1_0_0_0_0_01.png"), ("s0001", 1))
         self.assertEqual(parse_label("s0007_00777_0_1_1_2_1_03.png"), ("s0007", 0))
