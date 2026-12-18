@@ -1,0 +1,4 @@
+torch==2.8.0
+numpy==2.3.5
+opencv-contrib-python==4.13.0.92
+matplotlib==3.10.8
