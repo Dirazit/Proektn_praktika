@@ -1,0 +1,16 @@
+{
+  "mode": "demo",
+  "duration_s": 60.0,
+  "visible_s": 55.0,
+  "closed_s": 2.0,
+  "unavailable_s": 5.0,
+  "blinks": 1,
+  "blinks_per_min": 1.091,
+  "prolonged_closures": 1,
+  "closed_time_pct": 3.636,
+  "coverage_pct": 91.667,
+  "blink_s": 0.5,
+  "alarm_s": 1.5,
+  "max_gap_s": 0.6,
+  "simulated": true
+}
